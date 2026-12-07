@@ -846,8 +846,7 @@ if (bookLink && BOOK_PURCHASE_URL) {
       const est = estimateAffordableApartment({
         cashManwon: cash,
         maxLoanManwon: finalMaxLoan = Math.max(0, Math.min(ltvLimit, priceCapLimit, dsrLimit))
-        buyerType: selectedBuyerType
-      });
+        buyerType: selectedBuyerType});
 
       document.getElementById('estimatedBuyPriceRange').textContent = est.rangeText;
       document.getElementById('estimatedBuyPriceSub').textContent = est.subText;
