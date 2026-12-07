@@ -845,7 +845,7 @@ if (bookLink && BOOK_PURCHASE_URL)
       // -----------------------------------------------------------------------
       // 6) Step 2 입력 기반: 추정 매수 가능 아파트 가격대 및 권역 반영
       // -----------------------------------------------------------------------
-      const = estimateAffordableApartment({
+      const est = estimateAffordableApartment({
         cashManwon: cash,
         maxLoanManwon: finalMaxLoan = Math.max(0, Math.min(ltvLimit, priceCapLimit, dsrLimit))
         buyerType: selectedBuyerType});
@@ -854,7 +854,8 @@ if (bookLink && BOOK_PURCHASE_URL)
       document.getElementById('estimatedBuyPriceSub').textContent = est.subText;
       document.getElementById('estimatedRegionList').textContent = est.regionsText;
       document.getElementById('estimatedRegionGuide').textContent = est.guideText;
-
+]
+    
     function estimateAffordableApartment({ cashManwon, finalmaxLoanManwon, buyerType }) {
   const totalPool = Math.max(0, cashManwon) + Math.max(0, finalmaxLoanManwon);
   const conservativePrice = Math.max(0, Math.round(totalPool * 0.92));
