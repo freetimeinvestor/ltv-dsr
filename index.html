@@ -234,6 +234,36 @@
             </div>
           </div>
 
+<!-- Step 2 입력 기반: 매수 가능 아파트 가격 및 지역 추정 -->
+<div class="border-t border-slate-100 pt-4 mb-4">
+  <div class="flex items-center justify-between mb-2">
+    <h3 class="text-sm font-bold text-slate-900">🏙️ 내 조건 기준 추정 매수가 &amp; 지역</h3>
+    <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700">4가지 입력 기반</span>
+  </div>
+
+  <div class="rounded-xl bg-indigo-50/60 border border-indigo-100 p-3.5 space-y-2.5">
+    <div>
+      <div class="text-[11px] font-semibold text-indigo-700">추정 매수 가능 아파트 가격대 (부대비 감안)</div>
+      <div id="estimatedBuyPriceRange" class="text-base sm:text-lg font-extrabold text-slate-900 mt-0.5">
+        계산 중...
+      </div>
+      <div id="estimatedBuyPriceSub" class="text-[11px] text-slate-600 mt-0.5">
+        현금 + 예상 대출한도 - 예상 세금·복비 기준
+      </div>
+    </div>
+
+    <div class="pt-2 border-t border-indigo-100/80">
+      <div class="text-[11px] font-semibold text-slate-700">접근 가능 추정 권역</div>
+      <div id="estimatedRegionList" class="text-xs font-bold text-slate-800 mt-1 leading-relaxed">
+        -
+      </div>
+      <p id="estimatedRegionGuide" class="text-[11px] text-slate-500 mt-1 leading-relaxed">
+        -
+      </p>
+    </div>
+  </div>
+</div>
+          
           <!-- 접이식 상세 금리·만기 미세조정 -->
           <details class="group rounded-xl border border-slate-200 bg-white">
             <summary class="flex items-center justify-between px-4 py-3 text-xs font-bold text-slate-600 cursor-pointer select-none hover:bg-slate-50 rounded-xl">
