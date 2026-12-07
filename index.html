@@ -671,7 +671,7 @@ if (bookLink && BOOK_PURCHASE_URL) {
       updateDebtStyles();
       calculateAll();
       const est = estimateAffordableApartment({
-  cashManwon: cash,
+  cashManwon: 'cashInput',
   maxLoanManwon: finalmaxLoan,
   buyerType: selectedBuyerType
 });
