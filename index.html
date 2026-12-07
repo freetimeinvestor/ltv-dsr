@@ -598,11 +598,12 @@
     // -------------------------------------------------------------------------
     // 화면 초기 렌더링 (샘플 단지 버튼, 지역 카드)
     // -------------------------------------------------------------------------
-    function initUI() 
+    function initUI() {
       const bookLink = document.getElementById('bookBannerLink');
 if (bookLink && BOOK_PURCHASE_URL) 
   bookLink.href = BOOK_PURCHASE_URL;
-
+    }
+    
       // 샘플 단지 버튼 생성
       const sampleContainer = document.getElementById('sampleAptContainer');
       sampleContainer.innerHTML = SAMPLE_APARTMENTS.map((apt, idx) => `
