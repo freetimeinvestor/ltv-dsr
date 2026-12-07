@@ -509,8 +509,8 @@
   <script>
     const BOOK_PURCHASE_URL = 'https://www.xn--6e0b05u1wkdvg.com/shop_view/?idx=95'
 
-function estimateAffordableApartment({ cashManwon, maxLoanManwon, buyerType }) {
-  const totalPool = Math.max(0, cashManwon) + Math.max(0, maxLoanManwon);
+function estimateAffordableApartment({ cashManwon, finalMaxLoan, buyerType }) {
+  const totalPool = Math.max(0, cashManwon) + Math.max(0, finalMaxLoan);
   const conservativePrice = Math.max(0, Math.round(totalPool * 0.92));
   const upperPrice = Math.max(0, Math.round(totalPool * 0.965));
 
