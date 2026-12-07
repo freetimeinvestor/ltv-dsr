@@ -4,16 +4,6 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>내 집 마련 초간단 진단 - LTV·DSR·세금 자동 계산기</title>
-  
-<!-- 카카오톡 / SNS 공유 미리보기 (Open Graph) -->
-<meta property="og:type" content="website" />
-<meta property="og:title" content="내 집 마련 초간단 진단 - LTV·스트레스 DSR·세금 계산기" />
-<meta property="og:description" content="현금·월급·지역만 넣으면 LTV, 스트레스 DSR, 취득세·부대비용까지 즉시 추정합니다. (개인정보 미수집)" />
-<meta property="og:url" content="https://freetimeinvestor.github.io/ltv-dsr/" />
-<meta property="og:image" content="https://freetimeinvestor.github.io/ltv-dsr/og-image.png" />
-<meta property="og:image:width" content="1200" />
-<meta property="og:image:height" content="630" />
-
   <!-- Tailwind CSS 불러오기 (깔끔한 현대적 디자인용) -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Pretendard 한글 웹폰트 -->
@@ -234,36 +224,6 @@
             </div>
           </div>
 
-<!-- Step 2 입력 기반: 매수 가능 아파트 가격 및 지역 추정 -->
-<div class="border-t border-slate-100 pt-4 mb-4">
-  <div class="flex items-center justify-between mb-2">
-    <h3 class="text-sm font-bold text-slate-900">🏙️ 내 조건 기준 추정 매수가 &amp; 지역</h3>
-    <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700">4가지 입력 기반</span>
-  </div>
-
-  <div class="rounded-xl bg-indigo-50/60 border border-indigo-100 p-3.5 space-y-2.5">
-    <div>
-      <div class="text-[11px] font-semibold text-indigo-700">추정 매수 가능 아파트 가격대 (부대비 감안)</div>
-      <div id="estimatedBuyPriceRange" class="text-base sm:text-lg font-extrabold text-slate-900 mt-0.5">
-        계산 중...
-      </div>
-      <div id="estimatedBuyPriceSub" class="text-[11px] text-slate-600 mt-0.5">
-        현금 + 예상 대출한도 - 예상 세금·복비 기준
-      </div>
-    </div>
-
-    <div class="pt-2 border-t border-indigo-100/80">
-      <div class="text-[11px] font-semibold text-slate-700">접근 가능 추정 권역</div>
-      <div id="estimatedRegionList" class="text-xs font-bold text-slate-800 mt-1 leading-relaxed">
-        -
-      </div>
-      <p id="estimatedRegionGuide" class="text-[11px] text-slate-500 mt-1 leading-relaxed">
-        -
-      </p>
-    </div>
-  </div>
-</div>
-          
           <!-- 접이식 상세 금리·만기 미세조정 -->
           <details class="group rounded-xl border border-slate-200 bg-white">
             <summary class="flex items-center justify-between px-4 py-3 text-xs font-bold text-slate-600 cursor-pointer select-none hover:bg-slate-50 rounded-xl">
@@ -448,67 +408,8 @@
       <span aria-hidden="true">↗</span>
     </a>
   </p>
-  <!-- 하단 홍보 배너 (스터디 가입 + 도서 구매) -->
-<section class="mt-8 bg-white rounded-2xl p-5 sm:p-6 border border-slate-200/80 card-shadow">
-  <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 mb-4">
-    <div>
-      <span class="text-xs font-bold uppercase tracking-wider text-blue-600">RECOMMENDED</span>
-      <h3 class="text-base sm:text-lg font-extrabold text-slate-900">함께 공부하는 실전 내 집 마련 스터디</h3>
-    </div>
-    <span class="text-xs text-slate-500">자유시간 투자자 · 김지석</span>
-  </div>
-
-  <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-    <!-- 스터디 가입 배너 -->
-    <a href="https://www.xn--6e0b05u1wkdvg.com/shop_view/?idx=60"
-       target="_blank"
-       rel="noopener noreferrer"
-       class="group flex flex-col justify-between p-5 rounded-xl border border-blue-200/80 bg-gradient-to-br from-blue-50/80 to-white hover:border-blue-400 hover:shadow-sm transition">
-      <div>
-        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-blue-600 text-white mb-2.5">
-          스터디 가입
-        </span>
-        <h4 class="text-base font-extrabold text-slate-900 group-hover:text-blue-700 transition">
-          Free-Time Investor 스터디 가입하기 →
-        </h4>
-        <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
-          내 집 마련 자금 설계, 대출·세금 전략, 실전 사례를 함께 공부하는 스터디 안내 페이지로 이동합니다.
-        </p>
-      </div>
-      <div class="mt-4 pt-3 border-t border-blue-100 flex items-center justify-between text-xs font-bold text-blue-700">
-        <span>스터디 페이지 바로가기</span>
-        <span aria-hidden="true">↗</span>
-      </div>
-    </a>
-
-    <!-- 도서 구매 배너 -->
-    <a id="bookBannerLink"
-       href="https://www.xn--6e0b05u1wkdvg.com/"
-       target="_blank"
-       rel="noopener noreferrer"
-       class="group flex flex-col justify-between p-5 rounded-xl border border-emerald-200/80 bg-gradient-to-br from-emerald-50/80 to-white hover:border-emerald-400 hover:shadow-sm transition">
-      <div>
-        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-600 text-white mb-2.5">
-          도서 구매
-        </span>
-        <h4 class="text-base font-extrabold text-slate-900 group-hover:text-emerald-700 transition">
-          김지석 저서 보러 가기 →
-        </h4>
-        <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
-          『8년차 김대위는 어떻게 집 3채를 샀을까』 · 『군인의 첫 내 집, 어디에 살까?(경기인천편)』 · 『군인을 위한 일과 후 수업』 등 실전 도서 안내
-        </p>
-      </div>
-      <div class="mt-4 pt-3 border-t border-emerald-100 flex items-center justify-between text-xs font-bold text-emerald-700">
-        <span>도서 상세 및 구매 안내</span>
-        <span aria-hidden="true">↗</span>
-      </div>
-    </a>
-  </div>
-</section>
 </footer>
   <script>
-    const BOOK_PURCHASE_URL = 'https://www.xn--6e0b05u1wkdvg.com/shop_view/?idx=95'
-
     // =========================================================================
     // [수정 가능 구역 1] 규제지역 / 비규제지역 목록 및 설명 문구
     // 나중에 지역이 바뀌면 아래 desc(설명 글자)나 stressRate(가산금리)만 고치시면 됩니다.
@@ -554,7 +455,7 @@
 
     // 현재 선택된 상태 값
     let selectedRegion = 'regulated';
-    let selectedBuyerType = 'first'; // 'first'(생애최초), 'homeless'(무주택), 'replace'(1주택 처분)
+    let selectedBuyerType = 'homeless'; // 'first'(생애최초), 'homeless'(무주택), 'replace'(1주택 처분)
     let hasExistingDebt = false;
 
     // -------------------------------------------------------------------------
@@ -599,12 +500,6 @@
     // 화면 초기 렌더링 (샘플 단지 버튼, 지역 카드)
     // -------------------------------------------------------------------------
     function initUI() {
-      // 도서 홍보 배너 버튼 생성
-      const bookLink = document.getElementById('bookBannerLink');
-if (bookLink && BOOK_PURCHASE_URL) 
-  bookLink.href = BOOK_PURCHASE_URL;
-    
-    
       // 샘플 단지 버튼 생성
       const sampleContainer = document.getElementById('sampleAptContainer');
       sampleContainer.innerHTML = SAMPLE_APARTMENTS.map((apt, idx) => `
@@ -842,61 +737,9 @@ if (bookLink && BOOK_PURCHASE_URL)
       } else if (finalMaxLoan === priceCapLimit && priceCapLimit <= ltvLimit && priceCapLimit <= dsrLimit) {
         limitingReason = '시가 구간 상한 기준';
       }
-      // -----------------------------------------------------------------------
-      // 6) Step 2 입력 기반: 추정 매수 가능 아파트 가격대 및 권역 반영
-      // -----------------------------------------------------------------------
-      const est = estimateAffordableApartment({
-        cashManwon: cash,
-        maxLoanManwon: finalMaxLoan = Math.max(0, Math.min(ltvLimit, priceCapLimit, dsrLimit))
-        buyerType: selectedBuyerType});
-
-      document.getElementById('estimatedBuyPriceRange').textContent = est.rangeText;
-      document.getElementById('estimatedBuyPriceSub').textContent = est.subText;
-      document.getElementById('estimatedRegionList').textContent = est.regionsText;
-      document.getElementById('estimatedRegionGuide').textContent = est.guideText;
-]
-    
-    function estimateAffordableApartment({ cashManwon, finalmaxLoanManwon, buyerType }) {
-  const totalPool = Math.max(0, cashManwon) + Math.max(0, finalmaxLoanManwon);
-  const conservativePrice = Math.max(0, Math.round(totalPool * 0.92));
-  const upperPrice = Math.max(0, Math.round(totalPool * 0.965));
-
-  const rangeText = upperPrice > 0
-    ? `${formatKoreanMoney(conservativePrice)} ~ ${formatKoreanMoney(upperPrice)}`
-    : '가용 자금 부족으로 산출 불가';
-
-  let regionsText = '';
-  let guideText = '';
-
-  if (upperPrice >= 150000) {
-    regionsText = '서울 상급지·주요 준상급지 84㎡ / 경기 핵심 입지';
-    guideText = '고가주택 시가 구간 상한 및 자금조달계획서 요건을 함께 확인하세요.';
-  } else if (upperPrice >= 100000) {
-    regionsText = '서울 외곽·준상급지 중소형~84㎡ / 경기 주요 역세권·택지';
-    guideText = buyerType === 'first'
-      ? '생애최초 LTV 우대 및 고정/주기형 금리 선택 시 한도 여력이 늘어날 수 있습니다.'
-      : '희망 단지의 실거래가 호가와 취득세·복비 현금 비중을 함께 점검하세요.';
-  } else if (upperPrice >= 65000) {
-    regionsText = '경기 주요 외곽·비규제 권역 / 인천 핵심 생활권 / 지방 대도시 선호단지';
-    guideText = '비규제지역 및 지방은 스트레스 DSR 가산금리 차이가 커 은행별 한도 비교가 중요합니다.';
-  } else if (upperPrice >= 35000) {
-    regionsText = '수도권 외곽·인천·지방 중소도시 역세권·실거주 단지';
-    guideText = '취득세·중개보수·이사비 등 부대비용을 빼고 실제 가용 현금을 넉넉히 남기는 것이 안전합니다.';
-  } else {
-    regionsText = '소형 평형·지방 실거주 단지 또는 추가 시드머니 확보 단계';
-    guideText = '부대비용을 고려해 목표 가격대 조정 또는 현금·DSR 여력 확대 방안을 함께 검토해 보세요.';
-  }
-
-  return {
-    rangeText,
-    subText: `현금 ${formatKoreanMoney(cashManwon)} + 예상 대출 ${formatKoreanMoney(finalmaxLoanManwon)} 기준 (부대비 감안)`,
-    regionsText,
-    guideText
-  };
-}
 
       // -----------------------------------------------------------------------
-      // 7) 취득세·중개보수·등기부대비용 추정
+      // 6) 취득세·중개보수·등기부대비용 추정
       // -----------------------------------------------------------------------
       // 취득세율 (1주택 기준: 6억 이하 1%, 6~9억 1~3% 누진, 9억 초과 3%) + 지방교육세 등 약 1.1배
       let acqBaseRate = 0.01;
@@ -930,7 +773,7 @@ if (bookLink && BOOK_PURCHASE_URL)
       const totalClosingCost = acqTax + brokerFee + legalFee;
 
       // -----------------------------------------------------------------------
-      // 8) 총 필요 현금, 부족/여유 현금, 월 원리금 계산
+      // 7) 총 필요 현금, 부족/여유 현금, 월 원리금 계산
       // -----------------------------------------------------------------------
       const equityForHouse = Math.max(0, housePrice - finalMaxLoan);
       const totalRequiredCash = equityForHouse + totalClosingCost;
@@ -940,7 +783,7 @@ if (bookLink && BOOK_PURCHASE_URL)
       const paymentToIncomePct = monthlyIncome > 0 ? Math.round((actualMonthlyPayment / monthlyIncome) * 100) : 0;
 
       // -----------------------------------------------------------------------
-      // 9) 우측 결과 화면 UI 업데이트
+      // 8) 우측 결과 화면 UI 업데이트
       // -----------------------------------------------------------------------
       document.getElementById('appliedRuleBadge').textContent = `LTV ${ltvPercentText}% · 스트레스 DSR 40%`;
       document.getElementById('maxLoanDisplay').textContent = formatKoreanMoney(finalMaxLoan);
@@ -989,7 +832,7 @@ if (bookLink && BOOK_PURCHASE_URL)
         gapCardSub.className = 'text-[11px] text-rose-600 mt-0.5';
         gapCardSub.textContent = '자금 조달 계획 보완 필요';
       }
-      
+
       // 자금 구성 비율 바 업데이트
       const totalProjectCost = housePrice + totalClosingCost;
       const usedLoan = Math.min(finalMaxLoan, housePrice);
