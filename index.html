@@ -542,7 +542,7 @@ function estimateAffordableApartment({ cashManwon, finalmaxLoanManwon, buyerType
 
   return {
     rangeText,
-    subText: `현금 ${formatKoreanMoney(cashManwon)} + 예상 대출 ${formatKoreanMoney(maxLoanManwon)} 기준 (부대비 감안)`,
+    subText: `현금 ${formatKoreanMoney(cashManwon)} + 예상 대출 ${formatKoreanMoney(finalmaxLoanManwon)} 기준 (부대비 감안)`,
     regionsText,
     guideText
   };
@@ -670,16 +670,6 @@ if (bookLink && BOOK_PURCHASE_URL) {
       updateBuyerTypeStyles();
       updateDebtStyles();
       calculateAll();
-      
-      const est = estimateAffordableApartment({
-  cashManwon: 'cashInput',
-  maxLoanManwon: finalMaxLoan,
-  buyerType: selectedBuyerType
-});
-document.getElementById('estimatedBuyPriceRange').textContent = est.rangeText;
-document.getElementById('estimatedBuyPriceSub').textContent = est.subText;
-document.getElementById('estimatedRegionList').textContent = est.regionsText;
-document.getElementById('estimatedRegionGuide').textContent = est.guideText;
     }
 
     // 샘플 단지 적용
