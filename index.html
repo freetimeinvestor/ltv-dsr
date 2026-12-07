@@ -247,6 +247,69 @@
               </div>
             </div>
           </details>
+
+          <!-- [추가됨] STEP 2 마지막: (현금 + 대출 - 비용) 기반 구매 가능 금액대 & 지역 추천 -->
+          <div id="affordabilitySection" class="pt-4 border-t border-slate-200/90 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <span class="text-[11px] font-extrabold uppercase tracking-wider text-indigo-600">BUDGET & AREA GUIDE</span>
+                <h3 class="text-base font-extrabold text-slate-900">현금 + 대출 − 비용으로 본 구매 가능 금액대 &amp; 추천 지역</h3>
+              </div>
+              <span id="affordableTierBadge" class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-100">
+                실수령 가용자금 기준
+              </span>
+            </div>
+
+            <!-- 수식 요약 카드: 현금 + 대출 - 비용 -->
+            <div class="rounded-xl bg-gradient-to-br from-slate-900 to-slate-800 text-white p-4">
+              <div class="text-[11px] text-slate-300 font-semibold mb-2">
+                기입하신 현금 · 현재 조건 대출가능 금액 · 예상 부대비용 반영
+              </div>
+              <div class="grid grid-cols-3 gap-2 text-center">
+                <div class="rounded-lg bg-white/10 p-2.5">
+                  <div class="text-[11px] text-emerald-300 font-semibold">(+) 보유 현금</div>
+                  <div id="formulaCash" class="text-sm sm:text-base font-extrabold mt-0.5">0원</div>
+                </div>
+                <div class="rounded-lg bg-white/10 p-2.5">
+                  <div class="text-[11px] text-sky-300 font-semibold">(+) 대출가능 금액</div>
+                  <div id="formulaLoan" class="text-sm sm:text-base font-extrabold mt-0.5">0원</div>
+                </div>
+                <div class="rounded-lg bg-white/10 p-2.5">
+                  <div class="text-[11px] text-rose-300 font-semibold">(−) 예상 비용</div>
+                  <div id="formulaCost" class="text-sm sm:text-base font-extrabold mt-0.5">0원</div>
+                </div>
+              </div>
+              <div class="mt-3 pt-3 border-t border-white/15 flex flex-wrap items-baseline justify-between gap-2">
+                <span class="text-xs text-slate-300 font-medium">순수 매수 가능 금액 (현금 + 대출 − 비용)</span>
+                <span id="formulaNetBudget" class="text-lg sm:text-xl font-extrabold text-amber-300">0원</span>
+              </div>
+            </div>
+
+            <!-- 구매 가능 금액대 결과 카드 -->
+            <div class="rounded-xl bg-indigo-50/70 border border-indigo-200/80 p-4">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+                <span class="text-xs font-bold text-indigo-900">🎯 현실적 구매 가능 아파트 금액대</span>
+                <span id="maxAffordablePriceTag" class="text-xs font-extrabold text-indigo-700">최대 약 0원</span>
+              </div>
+              <div id="affordableRangeText" class="text-lg sm:text-xl font-extrabold text-slate-900">
+                계산 중...
+              </div>
+              <p id="affordableBasisDesc" class="text-xs text-slate-600 mt-1 leading-relaxed">
+                LTV·스트레스 DSR·취득세·중개보수까지 함께 고려한 현실적인 매수 구간입니다.
+              </p>
+            </div>
+
+            <!-- 추천 지역 리스트 -->
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-xs font-bold text-slate-800">📍 이 금액대에서 눈여겨볼 추천 지역</span>
+                <span class="text-[11px] text-slate-400">클릭 시 STEP 1 시세·지역에 즉시 반영</span>
+              </div>
+              <div id="recommendedAreasContainer" class="grid grid-cols-1 gap-2.5">
+                <!-- JS에서 금액대별 추천 지역 카드 자동 생성 -->
+              </div>
+            </div>
+          </div>
         </section>
       </div>
 
@@ -378,7 +441,7 @@
           <p class="text-xs text-slate-500 mt-1 leading-relaxed">
             본 계산기는 금융 규제 기준과 표준 금리를 바탕으로 산출한 <strong>참고용 추정치</strong>입니다. 신청 시점의 실제 KB시세(1층 하위평균가 여부), 고정/주기형 금리 유형에 따른 스트레스 DSR 완화 폭, 디딤돌·보금자리론·신생아 특례 등 정책대출 자격에 따라 실제 한도가 달라질 수 있으므로 <strong>가계약금 입금 전 반드시 은행 창구 또는 대출상담사를 통해 사전 한도 조회</strong>를 진행하세요.
           </p>
-<p class="text-xs font-semibold text-slate-700 mt-2">
+          <p class="text-xs font-semibold text-slate-700 mt-2">
             🔒 개인정보 보호 안내: 본 계산기는 어떠한 개인정보도 수집·저장·전송하지 않으며, 입력하신 모든 수치는 사용자 기기(브라우저) 내에서만 즉시 계산됩니다.
           </p>
         </div>
@@ -394,25 +457,26 @@
       </div>
     </section>
   </main>
-<!-- [수정 가능] 제작자 워터마크 및 연결 링크 -->
-<footer class="max-w-5xl mx-auto px-4 sm:px-6 mt-8 pt-6 border-t border-slate-200/80 text-center text-xs text-slate-500">
-  <p>
-    Created by <strong class="text-slate-700 font-bold">김병일, 김지석</strong> · @richbee @freetime_investor
-  </p>
-  <p class="mt-1.5">
-    <a href="https://www.xn--6e0b05u1wkdvg.com/"
-       target="_blank"
-       rel="noopener noreferrer"
-       class="inline-flex items-center gap-1 font-semibold text-blue-600 hover:text-blue-700 underline underline-offset-2">
-      <span>제작자 채널·링크 바로가기</span>
-      <span aria-hidden="true">↗</span>
-    </a>
-  </p>
-</footer>
+
+  <!-- [수정 가능] 제작자 워터마크 및 연결 링크 -->
+  <footer class="max-w-5xl mx-auto px-4 sm:px-6 mt-8 pt-6 border-t border-slate-200/80 text-center text-xs text-slate-500">
+    <p>
+      Created by <strong class="text-slate-700 font-bold">김병일, 김지석</strong> · @richbee @freetime_investor
+    </p>
+    <p class="mt-1.5">
+      <a href="https://www.xn--6e0b05u1wkdvg.com/"
+         target="_blank"
+         rel="noopener noreferrer"
+         class="inline-flex items-center gap-1 font-semibold text-blue-600 hover:text-blue-700 underline underline-offset-2">
+        <span>제작자 채널·링크 바로가기</span>
+        <span aria-hidden="true">↗</span>
+      </a>
+    </p>
+  </footer>
+
   <script>
     // =========================================================================
     // [수정 가능 구역 1] 규제지역 / 비규제지역 목록 및 설명 문구
-    // 나중에 지역이 바뀌면 아래 desc(설명 글자)나 stressRate(가산금리)만 고치시면 됩니다.
     // =========================================================================
     const REGIONS = [
       {
@@ -421,7 +485,7 @@
         badge: '규제지역',
         badgeClass: 'bg-rose-100 text-rose-700',
         desc: '서울 전역, 구리·과천·광명·성남·용인 수지-기흥·안양 동안·의왕·수원 장안-팔달-영통·하남·화성 동탄',
-        stressRate: 3.0 // 스트레스 DSR 가산금리 (+3.0%p)
+        stressRate: 3.0
       },
       {
         id: 'metro_non_reg',
@@ -429,7 +493,7 @@
         badge: '수도권 비규제',
         badgeClass: 'bg-amber-100 text-amber-800',
         desc: '인천, 고양·파주·김포·부천·남양주·안양 만안·군포 등',
-        stressRate: 3.0 // 스트레스 DSR 가산금리 (+3.0%p)
+        stressRate: 3.0
       },
       {
         id: 'local_non_reg',
@@ -437,13 +501,12 @@
         badge: '지방 비규제',
         badgeClass: 'bg-emerald-100 text-emerald-700',
         desc: '부산·대구·대전·광주·세종·강원·충청·전라·경상·제주 등 기타 지방',
-        stressRate: 0.75 // 스트레스 DSR 가산금리 (+0.75%p)
+        stressRate: 0.75
       }
     ];
 
     // =========================================================================
-    // [수정 가능 구역 2] 샘플 아파트 목록 (자주 보는 아파트와 시세를 자유롭게 추가/수정하세요)
-    // price는 '만원' 단위입니다. (예: 17억 7,600만 원 -> 177600)
+    // [수정 가능 구역 2] 샘플 아파트 목록 (단위: 만원)
     // =========================================================================
     const SAMPLE_APARTMENTS = [
       { label: '마포래미안푸르지오 84㎡', price: 177600, region: 'regulated' },
@@ -453,14 +516,61 @@
       { label: '부산 해운대 84㎡', price: 90000, region: 'local_non_reg' }
     ];
 
+    // =========================================================================
+    // [수정 가능 구역 3] 구매 가능 금액대별 추천 지역 데이터 (samplePrice: 만원)
+    // =========================================================================
+    const RECOMMENDATION_TIERS = [
+      {
+        maxPrice: 40000,
+        tierName: '3~4억 원대 실속형',
+        areas: [
+          { name: '인천 계양·부평·서구 외곽', region: 'metro_non_reg', samplePrice: 36000, tip: '수도권 전철 접근성과 소형·중소형 대단지 위주 탐색' },
+          { name: '경기 의정부·동두천·양주 덕계', region: 'metro_non_reg', samplePrice: 34000, tip: 'GTX-C·전철역 인근 구축·중형 평형 급매 중심' },
+          { name: '지방 광역시 외곽·구도심', region: 'local_non_reg', samplePrice: 32000, tip: '지방 비규제 LTV·스트레스 DSR 유리 구간 활용' }
+        ]
+      },
+      {
+        maxPrice: 60000,
+        tierName: '4~6억 원대 진입형',
+        areas: [
+          { name: '서울 노원·도봉·강북·금천 일부', region: 'regulated', samplePrice: 56000, tip: '역세권 소형(59㎡) 또는 준공연차 있는 중소형 위주' },
+          { name: '경기 고양 덕양·일산 / 부천 / 구리·남양주', region: 'metro_non_reg', samplePrice: 54000, tip: '서울 인접 생활권·광역버스/전철 노선 비교 필수' },
+          { name: '인천 연수·남동·청라 일부', region: 'metro_non_reg', samplePrice: 52000, tip: '학군·공원 인프라 갖춘 브랜드 단지 선별' }
+        ]
+      },
+      {
+        maxPrice: 85000,
+        tierName: '6~8.5억 원대 핵심 거점형',
+        areas: [
+          { name: '서울 성북·동대문·중랑·구로·관악', region: 'regulated', samplePrice: 78000, tip: '도심 접근성 대비 가성비 단지 및 59~84㎡ 혼합 탐색' },
+          { name: '경기 수원·용인 기흥·안양 만안·화성 병점', region: 'metro_non_reg', samplePrice: 75000, tip: '규제지역 경계·비규제 생활권의 실거주 여건 비교' },
+          { name: '부산 해운대·수영·동래 / 대구 수성구', region: 'local_non_reg', samplePrice: 72000, tip: '지방 핵심 학군·상급지 84㎡ 중심 검토' }
+        ]
+      },
+      {
+        maxPrice: 120000,
+        tierName: '8.5~12억 원대 상급지 진입형',
+        areas: [
+          { name: '서울 마포·성동·강동·영등포·동작 일부', region: 'regulated', samplePrice: 110000, tip: '한강벨트·주요 업무지구 접근성 우수 단지 선별' },
+          { name: '경기 과천·광명·성남 분당/수정·하남', region: 'regulated', samplePrice: 105000, tip: '규제지역 LTV·15억 이하 시가 상한(6억) 한도 체크' },
+          { name: '경기 동탄2·수원 광교·용인 수지 일부', region: 'regulated', samplePrice: 98000, tip: '학군·신분당선/동탄선 호재 및 규제 여부 확인' }
+        ]
+      },
+      {
+        maxPrice: Infinity,
+        tierName: '12억 원 초과 상급지·리딩형',
+        areas: [
+          { name: '서울 강남·서초·송파·용산·마포·성동', region: 'regulated', samplePrice: 165000, tip: '15억 초과(상한 4억)·25억 초과(상한 2억) 시가 구간 상한 유의' },
+          { name: '경기 과천·성남 분당 핵심 단지', region: 'regulated', samplePrice: 150000, tip: '고가주택 구간 대출 상한 및 현금 비중 확인 필수' }
+        ]
+      }
+    ];
+
     // 현재 선택된 상태 값
     let selectedRegion = 'regulated';
-    let selectedBuyerType = 'homeless'; // 'first'(생애최초), 'homeless'(무주택), 'replace'(1주택 처분)
+    let selectedBuyerType = 'homeless';
     let hasExistingDebt = false;
 
-    // -------------------------------------------------------------------------
-    // 유틸리티: 만원 단위를 '00억 0,000만 원' 한글 표기로 변환
-    // -------------------------------------------------------------------------
     function formatKoreanMoney(manwon) {
       const val = Math.round(manwon);
       if (val <= 0) return '0원';
@@ -475,9 +585,6 @@
       }
     }
 
-    // -------------------------------------------------------------------------
-    // 유틸리티: 원리금균등상환 월 상환액 계산 (단위: 만원)
-    // -------------------------------------------------------------------------
     function calcMonthlyPayment(principalManwon, annualRatePercent, months) {
       if (principalManwon <= 0) return 0;
       const r = (annualRatePercent / 100) / 12;
@@ -486,7 +593,6 @@
       return (principalManwon * r * factor) / (factor - 1);
     }
 
-    // 연간 허용 원리금 상환액으로부터 최대 대출 원금 역산 (단위: 만원)
     function calcMaxPrincipalFromAnnualPayment(maxAnnualPaymentManwon, annualRatePercent, months) {
       if (maxAnnualPaymentManwon <= 0) return 0;
       const maxMonthly = maxAnnualPaymentManwon / 12;
@@ -496,11 +602,110 @@
       return (maxMonthly * (factor - 1)) / (r * factor);
     }
 
-    // -------------------------------------------------------------------------
-    // 화면 초기 렌더링 (샘플 단지 버튼, 지역 카드)
-    // -------------------------------------------------------------------------
+    // 집값 기준 LTV 한도, 시가 구간 상한, 세금·부대비용 계산 헬퍼
+    function calcPriceDependentMetrics(priceManwon, regionId, buyerType) {
+      let ltvRatio = 0.70;
+      let ltvCapLocalFirst = Infinity;
+
+      if (regionId === 'regulated') {
+        ltvRatio = (buyerType === 'first') ? 0.70 : 0.40;
+      } else if (regionId === 'metro_non_reg') {
+        ltvRatio = 0.70;
+      } else {
+        if (buyerType === 'first') {
+          ltvRatio = 0.80;
+          ltvCapLocalFirst = 60000;
+        } else {
+          ltvRatio = 0.70;
+        }
+      }
+
+      const ltvLimit = Math.min(Math.floor(priceManwon * ltvRatio), ltvCapLocalFirst);
+
+      let priceCapLimit = Infinity;
+      let priceCapDesc = '지방 비규제 상한 없음';
+      if (regionId === 'regulated' || regionId === 'metro_non_reg') {
+        if (priceManwon <= 150000) {
+          priceCapLimit = 60000;
+          priceCapDesc = '시가 15억 이하 구간 (최대 6억)';
+        } else if (priceManwon <= 250000) {
+          priceCapLimit = 40000;
+          priceCapDesc = '시가 15~25억 구간 (최대 4억)';
+        } else {
+          priceCapLimit = 20000;
+          priceCapDesc = '시가 25억 초과 구간 (최대 2억)';
+        }
+      }
+
+      let acqBaseRate = 0.01;
+      if (priceManwon > 60000 && priceManwon <= 90000) {
+        acqBaseRate = ((priceManwon * 2) / 30000 - 3) / 100;
+      } else if (priceManwon > 90000) {
+        acqBaseRate = 0.03;
+      }
+      let acqTax = Math.round(priceManwon * acqBaseRate * 1.1);
+      let acqTaxNote = '';
+
+      if (buyerType === 'first' && priceManwon > 0 && priceManwon <= 120000) {
+        const discount = Math.min(200, acqTax);
+        acqTax = Math.max(0, acqTax - discount);
+        acqTaxNote = `(생애최초 ${discount}만 감면)`;
+      }
+
+      let brokerRate = 0.004;
+      if (priceManwon < 20000) brokerRate = 0.005;
+      else if (priceManwon < 90000) brokerRate = 0.004;
+      else if (priceManwon < 120000) brokerRate = 0.005;
+      else if (priceManwon < 150000) brokerRate = 0.006;
+      else brokerRate = 0.007;
+      const brokerFee = Math.round(priceManwon * brokerRate * 1.1);
+
+      const legalFee = priceManwon > 0 ? Math.round(priceManwon * 0.0015 + 70) : 0;
+      const totalClosingCost = acqTax + brokerFee + legalFee;
+
+      return {
+        ltvRatio,
+        ltvLimit,
+        priceCapLimit,
+        priceCapDesc,
+        acqTax,
+        acqTaxNote,
+        brokerFee,
+        legalFee,
+        totalClosingCost
+      };
+    }
+
+    // 현금 + DSR 대출한도 - 부대비용을 고려해 실제 구매 가능한 최대 시세 역산
+    function estimateMaxAffordablePrice(cash, dsrLimit, regionId, buyerType) {
+      if (cash <= 0 && dsrLimit <= 0) return 0;
+
+      let low = 0;
+      let high = 350000; // 최대 35억 탐색 범위
+
+      for (let i = 0; i < 36; i++) {
+        const mid = Math.floor((low + high) / 2);
+        const m = calcPriceDependentMetrics(mid, regionId, buyerType);
+        const loanAtMid = Math.min(m.ltvLimit, m.priceCapLimit, dsrLimit);
+        const totalNeededAtMid = mid + m.totalClosingCost;
+        const availableFundingAtMid = cash + loanAtMid;
+
+        if (availableFundingAtMid >= totalNeededAtMid) {
+          low = mid;
+        } else {
+          high = mid;
+        }
+      }
+      return low;
+    }
+
+    function applyRecommendation(priceManwon, regionId) {
+      document.getElementById('housePriceInput').value = priceManwon;
+      selectRegion(regionId);
+      document.getElementById('housePriceInput').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
     function initUI() {
-      // 샘플 단지 버튼 생성
       const sampleContainer = document.getElementById('sampleAptContainer');
       sampleContainer.innerHTML = SAMPLE_APARTMENTS.map((apt, idx) => `
         <button type="button" onclick="applySampleApt(${idx})"
@@ -509,7 +714,6 @@
         </button>
       `).join('');
 
-      // 지역 선택 카드 생성
       const regionContainer = document.getElementById('regionCardsContainer');
       regionContainer.innerHTML = REGIONS.map(reg => `
         <button type="button" id="regionCard_${reg.id}" onclick="selectRegion('${reg.id}')"
@@ -531,7 +735,6 @@
       calculateAll();
     }
 
-    // 샘플 단지 적용
     function applySampleApt(index) {
       const apt = SAMPLE_APARTMENTS[index];
       document.getElementById('housePriceInput').value = apt.price;
@@ -640,9 +843,6 @@
       resetFinancialInputs();
     }
 
-    // =========================================================================
-    // [핵심 계산 엔진] LTV, 고가주택 상한, 스트레스 DSR, 취득세·부대비용 계산
-    // =========================================================================
     function calculateAll() {
       const housePrice = Math.max(0, Number(document.getElementById('housePriceInput').value) || 0);
       const cash = Math.max(0, Number(document.getElementById('cashInput').value) || 0);
@@ -655,67 +855,25 @@
 
       const regionObj = REGIONS.find(r => r.id === selectedRegion) || REGIONS[0];
 
-      // 1) 입력 라벨 한글 업데이트
       document.getElementById('housePriceKorean').textContent = formatKoreanMoney(housePrice);
       document.getElementById('cashKorean').textContent = formatKoreanMoney(cash);
       document.getElementById('incomeSummary').textContent = `월 ${monthlyIncome.toLocaleString()}만 원 (연 ${formatKoreanMoney(annualIncome)})`;
 
-      // 기존 대출 연 원리금 (보수적 표준치: 금리 5.0%, 산정만기 5년=60개월 원리금균등)
       const existingDebtAnnualPayment = existingDebt > 0
         ? calcMonthlyPayment(existingDebt, 5.0, 60) * 12
         : 0;
       document.getElementById('existingDebtSummary').textContent =
         `${formatKoreanMoney(existingDebt)} (연 원리금 약 ${Math.round(existingDebtAnnualPayment).toLocaleString()}만 원 차감)`;
 
-      // -----------------------------------------------------------------------
-      // 2) ① 지역·주택조건 LTV 한도 계산
-      // -----------------------------------------------------------------------
-      let ltvRatio = 0.7; // 기본 70%
-      let ltvCapLocalFirst = Infinity;
+      // 시세 종속 항목(LTV, 시가 상한, 취득세·중개보수·법무비) 계산
+      const priceMetrics = calcPriceDependentMetrics(housePrice, selectedRegion, selectedBuyerType);
+      const ltvLimit = priceMetrics.ltvLimit;
+      const ltvPercentText = Math.round(priceMetrics.ltvRatio * 100);
+      const priceCapLimit = priceMetrics.priceCapLimit;
+      const priceCapDesc = priceMetrics.priceCapDesc;
 
-      if (selectedRegion === 'regulated') {
-        // 규제지역: 생애최초 70%(최대 6억), 일반 무주택/1주택 처분조건 40%, 다주택 0%
-        ltvRatio = (selectedBuyerType === 'first') ? 0.70 : 0.40;
-      } else if (selectedRegion === 'metro_non_reg') {
-        // 수도권 비규제: 생애최초 70%(최대 6억), 일반 무주택/1주택 처분조건 70%, 다주택 0%
-        ltvRatio = 0.70;
-      } else {
-        // 지방 비규제: 생애최초 80%(최대 6억), 무주택/처분조건 70%, 다주택 60%
-        if (selectedBuyerType === 'first') {
-          ltvRatio = 0.80;
-          ltvCapLocalFirst = 60000;
-        } else {
-          ltvRatio = 0.70;
-        }
-      }
-
-      const ltvLimit = Math.min(Math.floor(housePrice * ltvRatio), ltvCapLocalFirst);
-      const ltvPercentText = Math.round(ltvRatio * 100);
-
-      // -----------------------------------------------------------------------
-      // 3) ② 고가주택 시가 구간 상한 계산 (수도권·규제지역 기준)
-      // 15억 이하: 6억 / 15억 초과~25억 이하: 4억 / 25억 초과: 2억
-      // -----------------------------------------------------------------------
-      let priceCapLimit = Infinity;
-      let priceCapDesc = '지방 비규제 상한 없음';
-
-      if (selectedRegion === 'regulated' || selectedRegion === 'metro_non_reg') {
-        if (housePrice <= 150000) {
-          priceCapLimit = 60000;
-          priceCapDesc = '시가 15억 이하 구간 (최대 6억)';
-        } else if (housePrice <= 250000) {
-          priceCapLimit = 40000;
-          priceCapDesc = '시가 15~25억 구간 (최대 4억)';
-        } else {
-          priceCapLimit = 20000;
-          priceCapDesc = '시가 25억 초과 구간 (최대 2억)';
-        }
-      }
-
-      // -----------------------------------------------------------------------
-      // 4) ③ 내 월급 스트레스 DSR 40% 한도 계산
-      // -----------------------------------------------------------------------
-      const dsrMaxRatio = 0.40; // 은행권 DSR 40%
+      // 스트레스 DSR 한도
+      const dsrMaxRatio = 0.40;
       const stressRate = regionObj.stressRate;
       const stressEvalRate = baseRate + stressRate;
       const maxTotalAnnualDebtService = annualIncome * dsrMaxRatio;
@@ -725,12 +883,9 @@
         calcMaxPrincipalFromAnnualPayment(availableAnnualForMortgage, stressEvalRate, loanMonths)
       );
 
-      // -----------------------------------------------------------------------
-      // 5) 최종 승인 가능 대출액 (3가지 한도 중 최솟값)
-      // -----------------------------------------------------------------------
+      // 최종 승인 가능 대출액
       const finalMaxLoan = Math.max(0, Math.min(ltvLimit, priceCapLimit, dsrLimit));
 
-      // 어떤 기준이 한도를 결정했는지 판별
       let limitingReason = 'LTV 담보한도 기준';
       if (finalMaxLoan === dsrLimit && dsrLimit <= ltvLimit && dsrLimit <= priceCapLimit) {
         limitingReason = 'DSR 소득한도 기준';
@@ -738,53 +893,16 @@
         limitingReason = '시가 구간 상한 기준';
       }
 
-      // -----------------------------------------------------------------------
-      // 6) 취득세·중개보수·등기부대비용 추정
-      // -----------------------------------------------------------------------
-      // 취득세율 (1주택 기준: 6억 이하 1%, 6~9억 1~3% 누진, 9억 초과 3%) + 지방교육세 등 약 1.1배
-      let acqBaseRate = 0.01;
-      if (housePrice > 60000 && housePrice <= 90000) {
-        acqBaseRate = ((housePrice * 2) / 30000 - 3) / 100;
-      } else if (housePrice > 90000) {
-        acqBaseRate = 0.03;
-      }
-      let acqTax = Math.round(housePrice * acqBaseRate * 1.1);
-      let acqTaxNote = '';
+      const { acqTax, acqTaxNote, brokerFee, legalFee, totalClosingCost } = priceMetrics;
 
-      // 생애최초 취득세 감면 (12억 이하 주택 최대 200만 원 한도 감면 반영)
-      if (selectedBuyerType === 'first' && housePrice > 0 && housePrice <= 120000) {
-        const discount = Math.min(200, acqTax);
-        acqTax = Math.max(0, acqTax - discount);
-        acqTaxNote = `(생애최초 ${discount}만 감면)`;
-      }
-
-      // 공인중개보수 상한 요율 추정 (VAT 10% 포함)
-      let brokerRate = 0.004;
-      if (housePrice < 20000) brokerRate = 0.005;
-      else if (housePrice < 90000) brokerRate = 0.004;
-      else if (housePrice < 120000) brokerRate = 0.005;
-      else if (housePrice < 150000) brokerRate = 0.006;
-      else brokerRate = 0.007;
-      const brokerFee = Math.round(housePrice * brokerRate * 1.1);
-
-      // 법무 등기·국민주택채권·인지세 등 예비비 (약 0.15% + 기본 70만 원 추정)
-      const legalFee = housePrice > 0 ? Math.round(housePrice * 0.0015 + 70) : 0;
-
-      const totalClosingCost = acqTax + brokerFee + legalFee;
-
-      // -----------------------------------------------------------------------
-      // 7) 총 필요 현금, 부족/여유 현금, 월 원리금 계산
-      // -----------------------------------------------------------------------
       const equityForHouse = Math.max(0, housePrice - finalMaxLoan);
       const totalRequiredCash = equityForHouse + totalClosingCost;
-      const cashDiff = cash - totalRequiredCash; // 양수면 여유, 음수면 부족
+      const cashDiff = cash - totalRequiredCash;
 
       const actualMonthlyPayment = calcMonthlyPayment(finalMaxLoan, baseRate, loanMonths);
       const paymentToIncomePct = monthlyIncome > 0 ? Math.round((actualMonthlyPayment / monthlyIncome) * 100) : 0;
 
-      // -----------------------------------------------------------------------
-      // 8) 우측 결과 화면 UI 업데이트
-      // -----------------------------------------------------------------------
+      // 우측 결과 화면 업데이트
       document.getElementById('appliedRuleBadge').textContent = `LTV ${ltvPercentText}% · 스트레스 DSR 40%`;
       document.getElementById('maxLoanDisplay').textContent = formatKoreanMoney(finalMaxLoan);
       document.getElementById('limitingFactorLabel').textContent = limitingReason;
@@ -793,7 +911,6 @@
       document.getElementById('monthlyPaymentDisplay').textContent = `${Math.round(actualMonthlyPayment).toLocaleString()}만 원`;
       document.getElementById('incomeRatioDisplay').textContent = `세전 월급의 ${paymentToIncomePct}%`;
 
-      // 상태 배너 및 부족/여유 현금 카드
       const statusBanner = document.getElementById('statusBanner');
       const statusTitle = document.getElementById('statusTitle');
       const statusDesc = document.getElementById('statusDesc');
@@ -833,7 +950,6 @@
         gapCardSub.textContent = '자금 조달 계획 보완 필요';
       }
 
-      // 자금 구성 비율 바 업데이트
       const totalProjectCost = housePrice + totalClosingCost;
       const usedLoan = Math.min(finalMaxLoan, housePrice);
       const usedCash = Math.min(cash, Math.max(0, totalProjectCost - usedLoan));
@@ -854,7 +970,6 @@
         document.getElementById('barShortfall').style.width = '0%';
       }
 
-      // 3가지 한도 상세 표 업데이트
       document.getElementById('limitLtvDetail').textContent = `${regionObj.badge} · LTV ${ltvPercentText}% 적용`;
       document.getElementById('limitLtvAmount').textContent = formatKoreanMoney(ltvLimit);
 
@@ -866,15 +981,61 @@
         `심사금리 ${stressEvalRate.toFixed(2)}% (가산 +${stressRate}%p) · ${loanYears}년`;
       document.getElementById('limitDsrAmount').textContent = formatKoreanMoney(dsrLimit);
 
-      // 가장 낮은 한도 행 강조 표시
       highlightSmallestLimit(finalMaxLoan, ltvLimit, priceCapLimit, dsrLimit);
 
-      // 세금·부대비용 상세 업데이트
       document.getElementById('totalClosingCostDisplay').textContent = `합계 ${formatKoreanMoney(totalClosingCost)}`;
       document.getElementById('acqTaxNote').textContent = acqTaxNote;
       document.getElementById('acqTaxDisplay').textContent = formatKoreanMoney(acqTax);
       document.getElementById('brokerFeeDisplay').textContent = formatKoreanMoney(brokerFee);
       document.getElementById('legalFeeDisplay').textContent = formatKoreanMoney(legalFee);
+
+      // =====================================================================
+      // [추가됨] STEP 2 마지막: (현금 + 대출 - 비용) 기반 구매 가능 금액대 & 추천 지역
+      // =====================================================================
+      const netFormulaBudget = cash + finalMaxLoan - totalClosingCost;
+      document.getElementById('formulaCash').textContent = formatKoreanMoney(cash);
+      document.getElementById('formulaLoan').textContent = formatKoreanMoney(finalMaxLoan);
+      document.getElementById('formulaCost').textContent = formatKoreanMoney(totalClosingCost);
+      document.getElementById('formulaNetBudget').textContent =
+        netFormulaBudget >= 0 ? formatKoreanMoney(netFormulaBudget) : `-${formatKoreanMoney(Math.abs(netFormulaBudget))}`;
+
+      const maxAffordablePrice = estimateMaxAffordablePrice(cash, dsrLimit, selectedRegion, selectedBuyerType);
+      const minRecommendedPrice = Math.max(0, Math.round((maxAffordablePrice * 0.85) / 1000) * 1000);
+      const maxRoundedPrice = Math.max(0, Math.round(maxAffordablePrice / 1000) * 1000);
+
+      document.getElementById('maxAffordablePriceTag').textContent = `역산 최대 약 ${formatKoreanMoney(maxAffordablePrice)}`;
+
+      if (maxAffordablePrice <= 0) {
+        document.getElementById('affordableRangeText').textContent = '현금·소득 기준 추가 자금 준비 필요';
+        document.getElementById('affordableBasisDesc').textContent =
+          '보유 현금 또는 DSR 대출 가능 금액을 늘리면 매수 가능한 시세 구간이 계산됩니다.';
+      } else {
+        document.getElementById('affordableRangeText').textContent =
+          `${formatKoreanMoney(minRecommendedPrice)} ~ ${formatKoreanMoney(maxRoundedPrice)}`;
+        document.getElementById('affordableBasisDesc').textContent =
+          `${regionObj.name} 기준 LTV·DSR 한도와 취득세·중개보수·등기비를 반영한 현실적 적정 매수 가격대입니다.`;
+      }
+
+      const tier = RECOMMENDATION_TIERS.find(t => maxAffordablePrice <= t.maxPrice) || RECOMMENDATION_TIERS[RECOMMENDATION_TIERS.length - 1];
+      document.getElementById('affordableTierBadge').textContent = tier.tierName;
+
+      const recContainer = document.getElementById('recommendedAreasContainer');
+      recContainer.innerHTML = tier.areas.map(area => {
+        const areaReg = REGIONS.find(r => r.id === area.region) || REGIONS[0];
+        return `
+          <button type="button" onclick="applyRecommendation(${area.samplePrice}, '${area.region}')"
+                  class="w-full text-left p-3.5 rounded-xl border border-slate-200 bg-white hover:border-indigo-400 hover:bg-indigo-50/30 transition cursor-pointer">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="font-bold text-sm text-slate-900">${area.name}</span>
+                <span class="text-[11px] font-bold px-2 py-0.5 rounded-full ${areaReg.badgeClass}">${areaReg.badge}</span>
+              </div>
+              <span class="text-xs font-extrabold text-indigo-600">예시 ${formatKoreanMoney(area.samplePrice)} · 적용하기 →</span>
+            </div>
+            <p class="text-xs text-slate-500 mt-1">${area.tip}</p>
+          </button>
+        `;
+      }).join('');
     }
 
     function highlightSmallestLimit(finalMax, ltv, cap, dsr) {
@@ -886,7 +1047,6 @@
       document.getElementById('limitRowDsr').className = (finalMax === dsr && finalMax !== ltv && finalMax !== cap) ? activeClass : baseClass;
     }
 
-    // 페이지 열릴 때 자동 실행
     window.addEventListener('DOMContentLoaded', initUI);
   </script>
 </body>
