@@ -509,44 +509,6 @@
   <script>
     const BOOK_PURCHASE_URL = 'https://www.xn--6e0b05u1wkdvg.com/shop_view/?idx=95'
 
-function estimateAffordableApartment({ cashManwon, finalmaxLoanManwon, buyerType }) {
-  const totalPool = Math.max(0, cashManwon) + Math.max(0, finalmaxLoanManwon);
-  const conservativePrice = Math.max(0, Math.round(totalPool * 0.92));
-  const upperPrice = Math.max(0, Math.round(totalPool * 0.965));
-
-  const rangeText = upperPrice > 0
-    ? `${formatKoreanMoney(conservativePrice)} ~ ${formatKoreanMoney(upperPrice)}`
-    : '가용 자금 부족으로 산출 불가';
-
-  let regionsText = '';
-  let guideText = '';
-
-  if (upperPrice >= 150000) {
-    regionsText = '서울 상급지·주요 준상급지 84㎡ / 경기 핵심 입지';
-    guideText = '고가주택 시가 구간 상한 및 자금조달계획서 요건을 함께 확인하세요.';
-  } else if (upperPrice >= 100000) {
-    regionsText = '서울 외곽·준상급지 중소형~84㎡ / 경기 주요 역세권·택지';
-    guideText = buyerType === 'first'
-      ? '생애최초 LTV 우대 및 고정/주기형 금리 선택 시 한도 여력이 늘어날 수 있습니다.'
-      : '희망 단지의 실거래가 호가와 취득세·복비 현금 비중을 함께 점검하세요.';
-  } else if (upperPrice >= 65000) {
-    regionsText = '경기 주요 외곽·비규제 권역 / 인천 핵심 생활권 / 지방 대도시 선호단지';
-    guideText = '비규제지역 및 지방은 스트레스 DSR 가산금리 차이가 커 은행별 한도 비교가 중요합니다.';
-  } else if (upperPrice >= 35000) {
-    regionsText = '수도권 외곽·인천·지방 중소도시 역세권·실거주 단지';
-    guideText = '취득세·중개보수·이사비 등 부대비용을 빼고 실제 가용 현금을 넉넉히 남기는 것이 안전합니다.';
-  } else {
-    regionsText = '소형 평형·지방 실거주 단지 또는 추가 시드머니 확보 단계';
-    guideText = '부대비용을 고려해 목표 가격대 조정 또는 현금·DSR 여력 확대 방안을 함께 검토해 보세요.';
-  }
-
-  return {
-    rangeText,
-    subText: `현금 ${formatKoreanMoney(cashManwon)} + 예상 대출 ${formatKoreanMoney(finalmaxLoanManwon)} 기준 (부대비 감안)`,
-    regionsText,
-    guideText
-  };
-}
     // =========================================================================
     // [수정 가능 구역 1] 규제지역 / 비규제지역 목록 및 설명 문구
     // 나중에 지역이 바뀌면 아래 desc(설명 글자)나 stressRate(가산금리)만 고치시면 됩니다.
@@ -986,6 +948,46 @@ if (bookLink && BOOK_PURCHASE_URL) {
         gapCardSub.textContent = '자금 조달 계획 보완 필요';
       }
 
+function estimateAffordableApartment({ cashManwon, finalmaxLoanManwon, buyerType }) {
+  const totalPool = Math.max(0, cashManwon) + Math.max(0, finalmaxLoanManwon);
+  const conservativePrice = Math.max(0, Math.round(totalPool * 0.92));
+  const upperPrice = Math.max(0, Math.round(totalPool * 0.965));
+
+  const rangeText = upperPrice > 0
+    ? `${formatKoreanMoney(conservativePrice)} ~ ${formatKoreanMoney(upperPrice)}`
+    : '가용 자금 부족으로 산출 불가';
+
+  let regionsText = '';
+  let guideText = '';
+
+  if (upperPrice >= 150000) {
+    regionsText = '서울 상급지·주요 준상급지 84㎡ / 경기 핵심 입지';
+    guideText = '고가주택 시가 구간 상한 및 자금조달계획서 요건을 함께 확인하세요.';
+  } else if (upperPrice >= 100000) {
+    regionsText = '서울 외곽·준상급지 중소형~84㎡ / 경기 주요 역세권·택지';
+    guideText = buyerType === 'first'
+      ? '생애최초 LTV 우대 및 고정/주기형 금리 선택 시 한도 여력이 늘어날 수 있습니다.'
+      : '희망 단지의 실거래가 호가와 취득세·복비 현금 비중을 함께 점검하세요.';
+  } else if (upperPrice >= 65000) {
+    regionsText = '경기 주요 외곽·비규제 권역 / 인천 핵심 생활권 / 지방 대도시 선호단지';
+    guideText = '비규제지역 및 지방은 스트레스 DSR 가산금리 차이가 커 은행별 한도 비교가 중요합니다.';
+  } else if (upperPrice >= 35000) {
+    regionsText = '수도권 외곽·인천·지방 중소도시 역세권·실거주 단지';
+    guideText = '취득세·중개보수·이사비 등 부대비용을 빼고 실제 가용 현금을 넉넉히 남기는 것이 안전합니다.';
+  } else {
+    regionsText = '소형 평형·지방 실거주 단지 또는 추가 시드머니 확보 단계';
+    guideText = '부대비용을 고려해 목표 가격대 조정 또는 현금·DSR 여력 확대 방안을 함께 검토해 보세요.';
+  }
+
+  return {
+    rangeText,
+    subText: `현금 ${formatKoreanMoney(cashManwon)} + 예상 대출 ${formatKoreanMoney(finalmaxLoanManwon)} 기준 (부대비 감안)`,
+    regionsText,
+    guideText
+  };
+}
+
+      
       // 자금 구성 비율 바 업데이트
       const totalProjectCost = housePrice + totalClosingCost;
       const usedLoan = Math.min(finalMaxLoan, housePrice);
